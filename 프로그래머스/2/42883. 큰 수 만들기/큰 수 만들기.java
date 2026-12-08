@@ -36,11 +36,3 @@ class Solution {
         return answer;
     }
 }
-
-// 1924
-// 디큐로 이전 값이 지금 값보다 작다면 removeLast + addLast
-    // 크거나 같다면 addLast
-    // 남은 탐색 대상이 추가해야 하는 글자수보다 작다면 addLast
-// 전체 돌렸는데 디큐 길이가 number -k 보다 크면 removeLast
-// 1231234 (7 - 3 = 4만큼)
-// 23
