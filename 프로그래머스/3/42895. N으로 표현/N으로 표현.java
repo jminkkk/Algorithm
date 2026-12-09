@@ -1,61 +1,41 @@
 import java.util.*;
 
 class Solution {
-
-    Set<Integer>[] dp = new HashSet[9];
-
     public int solution(int N, int number) {
-
+        if (N == number) return 1;
+        
+        List<Set<Integer>> dp = new ArrayList<>();
         for (int i = 0; i <= 8; i++) {
-            dp[i] = new HashSet<>();
+            Set<Integer> nums = new HashSet<>();
+            dp.add(nums);
+            
+            if (i == 0) continue;
+
+            String strN = String.valueOf(N);
+            int nRepeatNum = Integer.parseInt(strN.repeat(i));
+            nums.add(nRepeatNum);
         }
 
-        dp[1].add(N);
+        for (int i = 1; i <= 8; i++) {
+            Set<Integer> now = dp.get(i);
+            
+            for (int j = 1; j < i; j++) { // 2
+                Set<Integer> left = dp.get(j);
+                Set<Integer> right = dp.get(i - j);
 
-        if (N == number) {
-            return 1;
-        }
-
-        for (int i = 2; i <= 8; i++) {
-
-            findValue(i, N);
-
-            if (dp[i].contains(number)) {
-                return i;
-            }
-        }
-
-        return -1;
-    }
-
-    private void findValue(int now, int N) {
-        // 1. N을 이어 붙인 숫자 추가
-        int repeated = 0;
-
-        for (int i = 0; i < now; i++) {
-            repeated = repeated * 10 + N;
-        }
-
-        dp[now].add(repeated);
-
-        // 2. N을 사용하는 횟수를 두 그룹으로 나누기
-        for (int left = 1; left < now; left++) {
-
-            int right = now - left;
-
-            // 3. 각 그룹에서 만들 수 있는 숫자들을 결합
-            for (int a : dp[left]) {
-                for (int b : dp[right]) {
-
-                    dp[now].add(a + b);
-                    dp[now].add(a - b);
-                    dp[now].add(a * b);
-
-                    if (b != 0) {
-                        dp[now].add(a / b);
+                for (int leftN: left) {
+                    for (int rightN: right) {
+                        now.add(leftN + rightN);
+                        if (leftN - rightN > 0) now.add(leftN - rightN);
+                        now.add(leftN * rightN);
+                        if (leftN - rightN >= 0 && rightN != 0) now.add(leftN / rightN);
                     }
                 }
             }
+
+            if (now.contains(number)) return i;
         }
+        
+        return -1;
     }
 }
