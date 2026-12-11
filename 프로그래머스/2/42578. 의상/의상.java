@@ -2,19 +2,24 @@ import java.util.*;
 
 class Solution {
     public int solution(String[][] clothes) {
-        int answer = 1;
-        Map<String, Integer> map = new HashMap<>();
+        Map<String, Integer> typeAndCnt = new HashMap<>();
         for (String[] c: clothes) {
-            int cnt = map.getOrDefault(c[1], 0);
-            map.put(c[1], cnt + 1);
+            int nowCnt = typeAndCnt.getOrDefault(c[1], 0);
+            typeAndCnt.put(c[1], nowCnt + 1);
         }
         
-        for (Map.Entry e: map.entrySet()) {
-            answer *= ((Integer) e.getValue() + 1);
+        Set<String> types = typeAndCnt.keySet();
+        if (types.size() == 1) {
+            for (String t: types) return typeAndCnt.get(t);
         }
-
-        answer -= 1; // 1개도 안입는 경우
         
-        return answer;
+        int answer = 1;
+        for (String t: types) {
+            int cnt = typeAndCnt.get(t);
+            answer *= (cnt + 1);
+        }
+        
+        return answer - 1;
     }
 }
+// 
